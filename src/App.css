@@ -1,0 +1,33 @@
+/* App.css - add to your project and import in App.jsx */
+
+/* Striped/wave overlay for progress fill */
+.progress-bar {
+  background-size: 28px 28px;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.25) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.25) 75%,
+    transparent 75%,
+    transparent
+  );
+  animation: moveStripes 1s linear infinite;
+  will-change: width, background-position;
+}
+
+/* Move the stripe pattern to create a wave/flow effect */
+@keyframes moveStripes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
+}
+
+/* Optional: small bounce when width changes (subtle) */
+.progress-bar {
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
